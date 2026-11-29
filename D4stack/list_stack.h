@@ -1,6 +1,6 @@
 // list_stack.h
 #pragma once
-#include "../dlistD3/my_dlist.h"
+#include "../D3dlist/my_dlist.h"
 
 class ListStack
 {

@@ -19,15 +19,16 @@
 
 | 文件 / 目录 | 内容 |
 |---|---|
-| `arrayD2/` | D2 动态数组：`my_vector.h` + `my_vector.cpp` |
-| `listD3/` | D3 单链表：`my_list.h` + `my_list.cpp` |
-| `dlistD3/` | D3 双链表：`my_dlist.h` + `my_dlist.cpp` |
-| `stackD4/` | D4 栈：`array_stack.h` + `list_stack.h` |
-| `queueD4/` | D4 队列：`array_queue.h`（循环数组）+ `list_queue.h` |
+| `D2array/` | D2 动态数组：`my_vector.h` + `my_vector.cpp` |
+| `D3list/` | D3 单链表：`my_list.h` + `my_list.cpp` |
+| `D3dlist/` | D3 双链表：`my_dlist.h` + `my_dlist.cpp` |
+| `D4stack/` | D4 栈：`array_stack.h` + `list_stack.h` |
+| `D4queue/` | D4 队列：`array_queue.h`（循环数组）+ `list_queue.h` |
+| `D5hash/` | D5 哈希表：`hash_table.h`（开放寻址）+ `chain_hash.h`（链地址） |
 | `practiceD1.md` | D1 练习（复杂度题） |
 | `docs/` | 课表、进度、教学规则、作业单 |
 
-> 后续每课一个大写字母 + 课号的目录（如 `hashD5/`、`treeD6/`）。
+> 目录命名：`D<课号><结构>`（如 `D5hash/`、未来的 `D6tree/`）。
 
 ## 课程进度
 
@@ -39,8 +40,8 @@
 | D2 | 数组与动态数组 | ✅ 完成（13 函数全通） |
 | D3 | 链表 | ✅ 完成（单链表 + 双链表） |
 | D4 | 栈、队列、双端队列 | ✅ 完成（数组 + 链表各一版） |
-| D5 | 哈希表 | ⬜ **下一步** |
-| D6 | 递归、二叉树与遍历 | ⬜ |
+| D5 | 哈希表 | ✅ 完成（开放寻址 + 链地址两版） |
+| D6 | 递归、二叉树与遍历 | ⬜ **下一步** |
 | D7 | 二叉搜索树（BST） | ⬜ |
 | D8 | 堆与优先队列 | ⬜ |
 | D9 | 图与 BFS / DFS | ⬜ |
@@ -64,10 +65,11 @@
 
 | 课次 | 文件 | 关键点 |
 |---|---|---|
-| D2 | `arrayD2/my_vector.h` | 三要素（指针/size/capacity）、2 倍扩容、深拷贝、`reserve` |
-| D3 | `listD3/my_list.h` | 节点串接、`tail_` 优化、两种 `remove`（普通 / 虚拟头） |
-| D3+ | `dlistD3/my_dlist.h` | `prev` 指针、端部全 O(1)、`pop_back` 不需遍历 |
-| D4 | `stackD4/` + `queueD4/` | 栈 LIFO、队列 FIFO、循环数组绕圈、组合包装 |
+| D2 | `D2array/my_vector.h` | 三要素（指针/size/capacity）、2 倍扩容、深拷贝、`reserve` |
+| D3 | `D3list/my_list.h` | 节点串接、`tail_` 优化、两种 `remove`（普通 / 虚拟头） |
+| D3+ | `D3dlist/my_dlist.h` | `prev` 指针、端部全 O(1)、`pop_back` 不需遍历 |
+| D4 | `D4stack/` + `D4queue/` | 栈 LIFO、队列 FIFO、循环数组绕圈、组合包装 |
+| D5 | `D5hash/` | 哈希函数、线性探测、墓碑、链地址法、`grow` 重挂 |
 
 ## 分层要求
 
@@ -81,7 +83,7 @@
 ## 如何编译
 
 ```bash
-cd arrayD2   # 或 listD3 等
+cd D5hash   # 或 D2array / D3list 等
 g++ -std=c++17 -Wall -Wextra -o test.exe 源文件.cpp
 ./test.exe
 ```
