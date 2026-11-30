@@ -2,9 +2,6 @@
 #pragma once
 #include <cstddef>
 
-
-//该版本缺少used_ 计数、put 优先复用墓碑、探测上界
-//有已知缺陷：删掉链中间的元素后，后面的元素会找不到。
 class ChainHash
 {
 private:
@@ -15,7 +12,7 @@ private:
         Node *next;
     };
 
-    Node **buckets_ = nullptr; // 桶数组，每格是一条链的头
+    Node **buckets_ = nullptr; // 桶数组，每格是一条链的头，类型是指向Node指针的指针
     std::size_t bucket_count_ = 0;
     std::size_t size_ = 0;
 
@@ -82,31 +79,31 @@ public:
     }
     bool remove(int key)
     {
-    if (bucket_count_ == 0)
-        return false;
+        if (bucket_count_ == 0)
+            return false;
 
-    std::size_t idx = hash(key);
-    Node *prev = nullptr;
-    Node *cur = buckets_[idx];
+        std::size_t idx = hash(key);
+        Node *prev = nullptr;
+        Node *cur = buckets_[idx];
 
-    while (cur != nullptr)
-    {
-        if (cur->key == key)
+        while (cur != nullptr)
         {
-            if (prev == nullptr)
-                buckets_[idx] = cur->next;    // 删链头
-            else
-                prev->next = cur->next;       // 删中间
+            if (cur->key == key)
+            {
+                if (prev == nullptr)
+                    buckets_[idx] = cur->next; // 删链头
+                else
+                    prev->next = cur->next; // 删中间
 
-            delete cur;
-            --size_;
-            return true;
+                delete cur;
+                --size_;
+                return true;
+            }
+            prev = cur;
+            cur = cur->next;
         }
-        prev = cur;
-        cur = cur->next;
+        return false;
     }
-    return false;
-}
 
 private:
     bool needs_grow() const
@@ -120,7 +117,7 @@ private:
         Node **old_buckets = buckets_;
         std::size_t old_count = bucket_count_;
 
-        buckets_ = new Node *[new_count](); // ← 注意这个 ()  8 个 nullptr
+        buckets_ = new Node *[new_count](); // ← 注意这个 ()  8 个 nullptr，这里创建数组，内容是指向Node的指针
         bucket_count_ = new_count;
         size_ = 0;
 

@@ -3,6 +3,8 @@
 #include <cstddef>
 #include <iostream>
 
+//该版本缺少used_ 计数、put 优先复用墓碑、探测上界
+//有已知缺陷：删掉链中间的元素后，后面的元素会找不到。
 class HashTable
 {
 private:

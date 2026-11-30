@@ -25,10 +25,11 @@
 | `D4stack/` | D4 栈：`array_stack.h` + `list_stack.h` |
 | `D4queue/` | D4 队列：`array_queue.h`（循环数组）+ `list_queue.h` |
 | `D5hash/` | D5 哈希表：`hash_table.h`（开放寻址）+ `chain_hash.h`（链地址） |
+| `D6tree/` | D6 二叉树：`tree.cpp`（四种遍历 + 高度/节点数） |
 | `practiceD1.md` | D1 练习（复杂度题） |
-| `docs/` | 课表、进度、教学规则、作业单 |
+| `docs/` | 课表、进度、教学规则、作业单、随堂笔记 |
 
-> 目录命名：`D<课号><结构>`（如 `D5hash/`、未来的 `D6tree/`）。
+> 目录命名：`D<课号><结构>`（如 `D5hash/`、`D6tree/`）。
 
 ## 课程进度
 
@@ -41,8 +42,8 @@
 | D3 | 链表 | ✅ 完成（单链表 + 双链表） |
 | D4 | 栈、队列、双端队列 | ✅ 完成（数组 + 链表各一版） |
 | D5 | 哈希表 | ✅ 完成（开放寻址 + 链地址两版） |
-| D6 | 递归、二叉树与遍历 | ⬜ **下一步** |
-| D7 | 二叉搜索树（BST） | ⬜ |
+| D6 | 递归、二叉树与遍历 | ✅ 完成（四种遍历 + 高度/节点数） |
+| D7 | 二叉搜索树（BST） | ⬜ **下一步** |
 | D8 | 堆与优先队列 | ⬜ |
 | D9 | 图与 BFS / DFS | ⬜ |
 | D10 | 并查集 | ⬜ |
@@ -70,6 +71,7 @@
 | D3+ | `D3dlist/my_dlist.h` | `prev` 指针、端部全 O(1)、`pop_back` 不需遍历 |
 | D4 | `D4stack/` + `D4queue/` | 栈 LIFO、队列 FIFO、循环数组绕圈、组合包装 |
 | D5 | `D5hash/` | 哈希函数、线性探测、墓碑、链地址法、`grow` 重挂 |
+| D6 | `D6tree/tree.cpp` | 前中后序、层序（队列）、迭代版前序、递归返回值 |
 
 ## 分层要求
 
@@ -101,7 +103,8 @@ g++ -std=c++17 -O2 -Wall -Wextra -o bench.exe bench.cpp
 | [`docs/START-HERE.md`](docs/START-HERE.md) | 新对话启动指令 |
 | [`docs/data-structure-schedule.md`](docs/data-structure-schedule.md) | **完整课表**（D1–D12 / A1–A7）与验收标准 |
 | [`docs/progress.md`](docs/progress.md) | 学习进度、已掌握、易错点、遗留问题 |
-| [`docs/teaching-notes.md`](docs/teaching-notes.md) | 教学规则（9 条主规则 + D1–D10）与环境 |
+| [`docs/teaching-notes.md`](docs/teaching-notes.md) | 教学规则（9 条主规则 + D1–D11）与环境 |
+| [`docs/notes.md`](docs/notes.md) | **随堂笔记**（一句话规则 + 例子，按课追加） |
 | [`docs/assignments.md`](docs/assignments.md) | 作业单 |
 
 ## 教学方式（与 C++ 基础课不同）
